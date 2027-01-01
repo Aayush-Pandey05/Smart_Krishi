@@ -60,62 +60,22 @@ ML models are deployed as REST APIs to provide predictions in real time.
 
 ### Clone repository  
 ```bash
-git clone https://github.com/sharma-2712/Smart_Krishi.git  
+git clone https://github.com/Aayush-Pandey05/Smart_Krishi.git
 cd Smart_Krishi
 ```
----
-### Back-end setup  
-```bash
 
-cd backend  
-python3 -m venv venv  
-source venv/bin/activate   # (Windows: venv\Scripts\activate)  
-pip install -r requirements.txt  
-# Add any .env or config files (e.g., MONGODB_URI, SECRET_KEY)  
-python main.py             # or uvicorn app:app --reload
+### Run the three services
 
-```
----
-### Front-end setup
-```bash
+Start each service in a separate terminal from the repository root.
 
-cd ../frontend  
-npm install  
-npm start
+| Directory | Setup | Start |
+| --- | --- | --- |
+| `backend1` | `npm ci` and configure `PORT`, `MONGODB_URI` and `SECRET` in a local `.env` | `node src/index.js` |
+| `backend2` | Activate a Python virtual environment and run `python -m pip install -r requirements.txt` | `python main.py` |
+| `frontend` | `npm ci` | `npm run dev` |
 
-```
-Create a .env file (if required):
-```bash
+The FastAPI plant disease service listens on port 5000. Choose a different port for the Node service and check the client configuration before testing the two APIs. Use `npm run build` from the frontend directory to check the UI.
 
-MONGODB_URI=your_database_url
-SECRET_KEY=your_secret_key
-
-```
-**Run backend:**
-```bash
-
-python main.py
-# or
-uvicorn app:app --reload
-
-```
-**Frontend Setup**
-```bash
-
-cd ../frontend
-npm install
-npm start
-
-```
-
-**📥 API Endpoints (General)**
-```bash
-POST /crop-recommend
-POST /fertilizer-recommend
-POST /disease-detect
-
-```
----
 **📌 Future Enhancements**
 
 -Weather API integration</br>
@@ -127,6 +87,3 @@ POST /disease-detect
 -Region-wise crop performance analytics</br>
 
 -Offline mode support</br>
-
-
-

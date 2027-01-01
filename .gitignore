@@ -27,3 +27,11 @@ Bg_Video.mp4
 .env
 .env.local
 env
+
+node_modules/
+.env.*.local
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
